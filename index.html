@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>声调听力游戏</title>
+
+<style>
+body{
+    font-family:"Microsoft YaHei",sans-serif;
+    background:linear-gradient(135deg,#fff7cc,#d6f3ff);
+    text-align:center;
+    padding:20px;
+}
+
+h1{
+    font-size:42px;
+    color:#333;
+}
+
+.game{
+    background:white;
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+    border-radius:25px;
+    box-shadow:0 5px 18px rgba(0,0,0,.15);
+}
+
+.question{
+    font-size:34px;
+    margin-bottom:20px;
+    color:#444;
+}
+
+.tip{
+    font-size:26px;
+    color:#666;
+    margin-bottom:30px;
+}
+
+.options{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+    margin-top:20px;
+}
+
+.option{
+    background:#ffe082;
+    border:4px solid #ffb300;
+    border-radius:20px;
+    padding:25px;
+    cursor:pointer;
+    transition:.2s;
+}
+
+.option:hover{
+    transform:scale(1.05);
+    background:#ffd54f;
+}
+
+.tone{
+    font-size:65px;
+}
+
+.label{
+    margin-top:10px;
+    font-size:24px;
+    color:#444;
+}
+
+.correct{
+    background:#81c784 !important;
+    border-color:#2e7d32;
+}
+
+.wrong{
+    background:#ef5350 !important;
+    border-color:#c62828;
+    color:white;
+}
+
+button{
+    margin-top:30px;
+    font-size:24px;
+    padding:12px 35px;
+    border:none;
+    border-radius:15px;
+    background:#4caf50;
+    color:white;
+    cursor:pointer;
+}
+
+.score{
+    margin-top:25px;
+    font-size:28px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🎧 声调听力游戏</h1>
+
+<div class="game">
+
+    <div class="question">
+        请听老师读音，然后选择正确声调
+    </div>
+
+    <div class="tip">
+        一声 → 二声 → 三声 → 四声
+    </div>
+
+    <div class="options" id="options"></div>
+
+    <button onclick="nextQuestion()">下一题</button>
+
+    <div class="score">
+        得分：<span id="score">0</span>
+    </div>
+
+</div>
+
+<script>
+
+const groups = [
+    ["ā","á","ǎ","à"],
+    ["ō","ó","ǒ","ò"],
+    ["ē","é","ě","è"],
+    ["ī","í","ǐ","ì"],
+    ["ū","ú","ǔ","ù"],
+    ["ǖ","ǘ","ǚ","ǜ"]
+];
+
+const toneNames = [
+    "第一声",
+    "第二声",
+    "第三声",
+    "第四声"
+];
+
+let answer = "";
+let score = 0;
+
+function nextQuestion(){
+
+    const group = groups[Math.floor(Math.random()*groups.length)];
+
+    answer = group[Math.floor(Math.random()*4)];
+
+    const optionsBox = document.getElementById("options");
+
+    optionsBox.innerHTML = "";
+
+    group.forEach((item,index)=>{
+
+        const div = document.createElement("div");
+
+        div.className = "option";
+
+        div.innerHTML = `
+            <div class="tone">${item}</div>
+            <div class="label">${toneNames[index]}</div>
+        `;
+
+        div.onclick = ()=>checkAnswer(div,item);
+
+        optionsBox.appendChild(div);
+
+    });
+
+}
+
+function checkAnswer(element,choice){
+
+    const all = document.querySelectorAll(".option");
+
+    all.forEach(btn=>btn.onclick=null);
+
+    if(choice===answer){
+
+        element.classList.add("correct");
+
+        score++;
+
+        document.getElementById("score").innerText = score;
+
+    }else{
+
+        element.classList.add("wrong");
+
+    }
+
+}
+
+nextQuestion();
+
+</script>
+
+</body>
+</html>
